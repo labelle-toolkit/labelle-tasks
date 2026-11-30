@@ -126,9 +126,9 @@ pub fn Helpers(
 
             // Snapshot into local buffers to avoid reentrancy issues
             // (assignWorkerToWorkstation dispatches hooks which could trigger tryAssignWorkers again)
-            var idle_scratch: std.ArrayListUnmanaged(GameId) = .empty;
+            var idle_scratch: std.ArrayList(GameId) = .empty;
             defer idle_scratch.deinit(engine.allocator);
-            var queued_scratch: std.ArrayListUnmanaged(GameId) = .empty;
+            var queued_scratch: std.ArrayList(GameId) = .empty;
             defer queued_scratch.deinit(engine.allocator);
 
             idle_scratch.ensureTotalCapacity(engine.allocator, engine.idle_workers_set.count()) catch return;
@@ -155,7 +155,7 @@ pub fn Helpers(
                 fn lessThan(eng: *EngineType, a: GameId, b: GameId) bool {
                     const a_ws = eng.workstations.get(a) orelse unreachable;
                     const b_ws = eng.workstations.get(b) orelse unreachable;
-                    return @intFromEnum(a_ws.priority) > @intFromEnum(b_ws.priority);
+                    return @backingInt(a_ws.priority) > @backingInt(b_ws.priority);
                 }
             }.lessThan);
 
@@ -248,7 +248,7 @@ pub fn Helpers(
 
                 if (engine.storages.get(id)) |storage| {
                     if (storage.has_item == has_item_check) {
-                        const current_priority: i16 = @intFromEnum(storage.priority);
+                        const current_priority: i16 = @backingInt(storage.priority);
                         if (current_priority > best_priority) {
                             best_id = id;
                             best_priority = current_priority;
