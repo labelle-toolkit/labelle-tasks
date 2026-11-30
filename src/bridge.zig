@@ -47,7 +47,7 @@ pub fn VTableBridge(
                 var list = kv.value;
                 for (list.items) |ws_id| {
                     if (self.workstations.getPtr(ws_id)) |ws| {
-                        const storage_lists = [_]*std.ArrayListUnmanaged(GameId){ &ws.eis, &ws.iis, &ws.ios, &ws.eos };
+                        const storage_lists = [_]*std.ArrayList(GameId){ &ws.eis, &ws.iis, &ws.ios, &ws.eos };
                         for (storage_lists) |storage_list| {
                             for (storage_list.items, 0..) |item, i| {
                                 if (item == id) {

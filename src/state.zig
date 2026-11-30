@@ -62,10 +62,10 @@ pub fn WorkstationData(comptime GameId: type) type {
         priority: Priority = .Normal,
 
         // Storage references (by GameId) - dynamically growable lists
-        eis: std.ArrayListUnmanaged(GameId) = .empty,
-        iis: std.ArrayListUnmanaged(GameId) = .empty,
-        ios: std.ArrayListUnmanaged(GameId) = .empty,
-        eos: std.ArrayListUnmanaged(GameId) = .empty,
+        eis: std.ArrayList(GameId) = .empty,
+        iis: std.ArrayList(GameId) = .empty,
+        ios: std.ArrayList(GameId) = .empty,
+        eos: std.ArrayList(GameId) = .empty,
 
         // Selected storages for current cycle
         selected_eis: ?GameId = null,

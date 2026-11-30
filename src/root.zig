@@ -347,8 +347,8 @@ pub fn createEngineHooks(
                         .registry = context_mod.getSharedRegistry(Registry),
                         .game = context_mod.getSharedGame(Game),
                     };
-                    inline for (@typeInfo(Original).@"struct".fields) |field| {
-                        @field(result, field.name) = @field(original, field.name);
+                    inline for (@typeInfo(Original).@"struct".field_names) |field_name| {
+                        @field(result, field_name) = @field(original, field_name);
                     }
                     return result;
                 }

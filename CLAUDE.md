@@ -201,7 +201,7 @@ Run with: `zig build test`
 
 ## Technology Stack
 
-- **Language**: Zig 0.15+
+- **Language**: Zig 0.17.1
 - **Build System**: Zig build system (`build.zig`)
 - **Testing**: zspec BDD framework
 

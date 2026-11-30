@@ -214,10 +214,10 @@ pub fn HookDispatcher(comptime GameId: type, comptime Item: type, comptime Hooks
                 const Method = @TypeOf(method);
                 const method_info = @typeInfo(Method).@"fn";
 
-                if (method_info.params.len == 2) {
+                if (method_info.param_types.len == 2) {
                     // Method takes self and payload
                     method(&self.hooks, payload);
-                } else if (method_info.params.len == 1) {
+                } else if (method_info.param_types.len == 1) {
                     // Static method takes only payload
                     method(payload);
                 }
@@ -253,7 +253,7 @@ pub fn RecordingHooks(comptime GameId: type, comptime Item: type) type {
     return struct {
         const Self = @This();
 
-        events: std.ArrayListUnmanaged(Payload) = .empty,
+        events: std.ArrayList(Payload) = .empty,
         allocator: ?std.mem.Allocator = null,
         next_idx: usize = 0,
 

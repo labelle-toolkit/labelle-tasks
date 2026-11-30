@@ -2,7 +2,7 @@
 # This file declares compatibility requirements for this plugin
 
 name = "labelle-tasks"
-version = "0.8.0"
+version = "0.23.0"
 description = "Task and worker management system for Labelle Engine"
 
 # Engine version compatibility
