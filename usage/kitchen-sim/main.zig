@@ -51,7 +51,7 @@ pub fn main() !void {
     std.debug.print("Kitchen Simulator - Pure State Machine Demo\n", .{});
     std.debug.print("============================================\n\n", .{});
 
-    var gpa = std.heap.GeneralPurposeAllocator(.{}){};
+    var gpa: std.heap.SafeAllocator = .init(std.heap.page_allocator, .{});
     defer _ = gpa.deinit();
     const allocator = gpa.allocator();
 
@@ -61,12 +61,12 @@ pub fn main() !void {
 
     // Register storages
     // Oven workstation storages
-    try engine.addStorage(1, .RawDough); // EIS - raw dough pantry
-    try engine.addStorage(2, .Topping); // EIS - topping storage
-    try engine.addStorage(3, null); // IIS - oven input 1
-    try engine.addStorage(4, null); // IIS - oven input 2
-    try engine.addStorage(5, null); // IOS - oven output
-    try engine.addStorage(6, null); // EOS - pizza shelf
+    try engine.addStorage(1, .{ .role = .eis, .initial_item = .RawDough }); // EIS - raw dough pantry
+    try engine.addStorage(2, .{ .role = .eis, .initial_item = .Topping }); // EIS - topping storage
+    try engine.addStorage(3, .{ .role = .iis }); // IIS - oven input 1
+    try engine.addStorage(4, .{ .role = .iis }); // IIS - oven input 2
+    try engine.addStorage(5, .{ .role = .ios }); // IOS - oven output
+    try engine.addStorage(6, .{ .role = .eos }); // EOS - pizza shelf
 
     std.debug.print("Registered 6 storages\n", .{});
 
